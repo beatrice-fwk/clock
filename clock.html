@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>clock</title>
+    <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+    <div class="clock">
+        <div class = "time" id="time">
+            <h1 id="time">00:00:00</h1> 
+            
+        </div>
+        <div class = "date" id="date">
+            <h2 id="date">1/1/2000</h2>
+        </div>
+        <button id="toggleFormat">Toggle 12/24 Hour</button>   
+    </div>
+  
+    <div class = "alarm">
+        <h2>Set Alarm</h2>
+        <select id ="hours"></select>
+        <select id ="minutes"></select>
+        <select id="ampm">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+        </select>
+        <button onclick="setAlarm()">Set Alarm</button>
+        
+        
+        
+
+    </div>
+  
+    <script src="clock.js"></script>  
+</body>
+</html>
