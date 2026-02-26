@@ -1,29 +1,47 @@
 const time = document.getElementById("time");
 const date = document.getElementById("date");
 const ampm = document.getElementById("ampm");
+const timezoneSelect = document.getElementById("timezone-select");
+const setTimeZoneBtn = document.getElementById("setTimeZoneBtn");
+const resetTimeZoneBtn = document.getElementById("resetTimeZoneBtn");
+const selectedTimezoneDisplay = document.getElementById("selectedTimezoneDisplay");
+
+let selectedTimezone = "UTC";
+
+setTimeZoneBtn.addEventListener("click", () => {
+    selectedTimezone = timezoneSelect.value;
+    selectedTimezoneDisplay.textContent = `Current Timezone: ${selectedTimezone}`;
+    updateClock();
+});
+
+resetTimeZoneBtn.addEventListener("click", () => {
+    selectedTimezone = "UTC";
+    timezoneSelect.value = "UTC";
+    selectedTimezoneDisplay.textContent = `Current Timezone: UTC`;
+    updateClock();
+});
 
 function updateClock() {
     let now = new Date();
-    //time
-    let hours = String(now.getHours()).padStart(2, '0');
-    let minutes = String(now.getMinutes()).padStart(2, '0'); //to add leading zero if less than 10
-    let seconds = String(now.getSeconds()).padStart(2, '0');
-    
-    if (is24HourFormat) {
-    time.textContent = `${hours}:${minutes}:${seconds}`;
-    }else{
-        let hours2 = hours - 12;
-        if(hours2 <= 0){
-            hours2 = hours;
-        }
-        time.textContent = `${String(hours2).padStart(2, '0')}:${minutes}:${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
-    }
+    // Convert to selected timezone
+    let options = { timeZone: selectedTimezone, hour12: false };
+    let locale = 'en-US';
+    let timeString = now.toLocaleTimeString(locale, { ...options, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    let dateString = now.toLocaleDateString(locale, { ...options, year: 'numeric', month: '2-digit', day: '2-digit' });
 
+    let [hours, minutes, seconds] = timeString.split(":");
+    // Handle 12/24 hour format
+    if (!is24HourFormat) {
+        let hourNum = parseInt(hours);
+        let ampmStr = hourNum >= 12 ? 'PM' : 'AM';
+        hourNum = hourNum % 12;
+        if (hourNum === 0) hourNum = 12;
+        time.textContent = `${String(hourNum).padStart(2, '0')}:${minutes}:${seconds} ${ampmStr}`;
+    } else {
+        time.textContent = `${hours}:${minutes}:${seconds}`;
+    }
     //date
-    let year = now.getFullYear();
-    let month = String(now.getMonth() + 1).padStart(2, '0'); //month starts from 0
-    let day = String(now.getDate()).padStart(2, '0');
-    date.textContent = `${day}/${month}/${year}`;
+    date.textContent = dateString;
 }
 
 setInterval(updateClock, 1000);
@@ -83,28 +101,56 @@ toggleFormatButton.addEventListener("click", () => {
     updateAlarmDropdowns();
 });       
 
+//to store
 let alarmHour = null;
 let alarmMinute = null;
 let alarmSet = false;
 
 function setAlarm() {
-    const selHour = hrs.value;
+    let selHour = hrs.value;
     const selMinute = mins.value;
     const selAmPm = ampm.value;
+    alarmHour = parseInt(selHour); //selhr comes as a string from <select>
+    alarmMinute = parseInt(selMinute);
+
+     //Check if we are in 12-hour mode
+    if (!is24HourFormat) {
+        //Convert to 24-hour format
+        if (selAmPm === "PM" && selHour !== 12) {
+            selHour += 12; 
+        } else if (selAmPm === "AM" && selHour === 12) {
+            selHour = 0; 
+        }
+    }
+
+    // Save the alarm
     alarmHour = selHour;
     alarmMinute = selMinute;
     alarmSet = true;
 
-    alert(`Alarm set for ${selHour}:${selMinute} ${selAmPm}`);
+    alert(`Alarm set for ${hrs.value}:${mins.value} ${selAmPm}`);
 }
-if (alarmSet && currentHour === alarmHour && currentMinute === alarmMinute) {
-    alert("Alarm ringing!");
-    ringAlarm();
+
+function checkalarm(){
+    if (!alarmSet) return; // No alarm set, skip check
+    
+    const now = new Date();
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
+    
+    
+    if (alarmHour === currentHour && alarmMinute === currentMinute) {
+        ringAlarm();
+    }
+    checkalarm(); // Check every minute
 }
+
 function ringAlarm() {
-    // You can add sound or visual effects here
+    let alarmsound = new Audio('alarm.mp3');
+    alarmsound.play();
+    // add sound or visual effects here
     alert("Alarm ringing!");
     alarmSet = false; // Reset alarm after it rings
 }
-
+setInterval(checkalarm, 1000);
     

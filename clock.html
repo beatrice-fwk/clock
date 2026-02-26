@@ -7,32 +7,54 @@
     <link rel="stylesheet" href="clock.css">
 </head>
 <body>
-    <div class="clock">
-        <div class = "time" id="time">
-            <h1 id="time">00:00:00</h1> 
-            
+    <div class="main-row">
+        <div class="left-side">
+            <div class="clock">
+                <div class = "time" id="time">
+                    <h1 id="time">00:00:00</h1> 
+                </div>
+                <div class = "date" id="date">
+                    <h2 id="date">1/1/2000</h2>
+                </div>
+                <button id="toggleFormat">Toggle 12/24 Hour</button>   
+            </div>
+            <div class = "alarm">
+                <h2>Set Alarm</h2>
+                <select id ="hours"></select>
+                <select id ="minutes"></select>
+                <select id="ampm">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+                <button onclick="setAlarm()">Set Alarm</button>
+                
+            </div>
         </div>
-        <div class = "date" id="date">
-            <h2 id="date">1/1/2000</h2>
+        <div class="right-side">
+            <div class="timezone" id="timeZone">
+                <h2 style="margin-bottom: 18px; color: #333; font-weight: 600;">World Timezone Selector</h2>
+                <div class="timezone-select-row" style="display: flex; gap: 16px; width: 100%; justify-content: center; align-items: center; margin-bottom: 12px;">
+                    <label for="timezone-select" style="font-size: 1.1rem; color: #555;">Select:</label>
+                    <select id="timezone-select" style="padding: 12px; font-size: 1.1rem; border-radius: 8px; border: 1px solid #ccc;">
+                        <option value="UTC">UTC</option>
+                        <option value="America/New_York">New York (EST)</option>
+                        <option value="Europe/London">London (GMT)</option>
+                        <option value="Asia/Tokyo">Tokyo (JST)</option>
+                        <option value="Africa/Nairobi">Nairobi (EAT)</option>
+                        <option value="Australia/Sydney">Sydney (AEST)</option>
+                        <option value="Europe/Paris">Paris (CET)</option>
+                        <option value="America/Los_Angeles">Los Angeles (PST)</option>
+                        <option value="Asia/Kolkata">India (IST)</option>
+                    </select>
+                </div>
+                <div class="timezone-buttons" id="timezone-buttons">
+                    <button id="setTimeZoneBtn">Set Timezone</button>
+                    <button id="resetTimeZoneBtn">Reset Timezone</button>
+                </div>
+                <p id="selectedTimezoneDisplay" style="margin-top: 18px; font-size: 1.15rem; color: #222; background: #e6f7ff; padding: 10px 18px; border-radius: 8px;">Current Timezone: UTC</p>
+            </div>
         </div>
-        <button id="toggleFormat">Toggle 12/24 Hour</button>   
     </div>
-  
-    <div class = "alarm">
-        <h2>Set Alarm</h2>
-        <select id ="hours"></select>
-        <select id ="minutes"></select>
-        <select id="ampm">
-            <option value="AM">AM</option>
-            <option value="PM">PM</option>
-        </select>
-        <button onclick="setAlarm()">Set Alarm</button>
-        
-        
-        
-
-    </div>
-  
     <script src="clock.js"></script>  
 </body>
 </html>

@@ -4,6 +4,27 @@
     box-sizing: border-box;
 }
 
+.main-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    gap: 40px;
+}
+
+.left-side, .right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex: 1;
+}
+.left-side {
+    align-items: flex-start;
+}
+.right-side {
+    align-items: flex-end;
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -94,4 +115,66 @@ button:active {
     font-size: 1rem;
     border-radius: 8px;
     border: 1px solid #ccc;
+}
+
+
+.top-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.timezone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: none;
+    min-width: 480px;
+    max-width: 520px;
+    font-size: 1.25rem;
+    gap: 24px;
+}
+
+.timezone input {
+    margin: 0 0 8px 0;
+    padding: 16px;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    width: 95%;
+    text-align: center;
+}
+
+.timezone-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 16px;
+    width: 95%;
+    align-items: stretch;
+}
+
+.timezone-buttons button {
+    width: 100%;
+    margin-top: 0;
+    font-size: 1.15rem;
+    padding: 18px 0;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+.timezone input{
+    margin: 5px;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    
+
 }
